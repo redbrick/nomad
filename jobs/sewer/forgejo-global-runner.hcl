@@ -40,9 +40,8 @@ job "forgejo-global-runner" {
 
         command = "dockerd"
         args = [
-          "-H",
-          "tcp://127.0.0.1:2375",
-          "--tls=false",
+          "-H", "unix:///alloc/data/forgejo-dind.sock",
+          "--group", "1001",
         ]
       }
 
@@ -77,7 +76,7 @@ job "forgejo-global-runner" {
         env         = true
         change_mode = "restart"
         data        = <<EOH
-DOCKER_HOST = "tcp://127.0.0.1:2375"
+DOCKER_HOST=unix:///alloc/data/forgejo-dind.sock
 EOH
       }
 
@@ -117,11 +116,11 @@ cache:
 container:
   network: ""
   enable_ipv6: false
-  privileged: true
+  privileged: false
   workdir_parent:
   valid_volumes: []
 
-  docker_host: "tcp://127.0.0.1:2375"
+  docker_host: "unix:///alloc/data/forgejo-dind.sock"
   force_pull: false
   force_rebuild: false
 
